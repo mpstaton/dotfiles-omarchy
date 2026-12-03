@@ -49,6 +49,18 @@ git config --file git/.config/git/user.local user.email "<email>"
 
 ## Extra software
 
+### Reinstall the saved list
+
+`packages/` lists programs added on top of stock Omarchy. After stowing the dotfiles, run:
+
+```bash
+~/code/dotfiles/packages/install.sh
+```
+
+It skips anything already installed. Arch and Omarchy programs go in `pacman.txt`, AUR programs
+in `aur.txt`. The script also covers Zen, Tailscale and the mise tools, and points to Rex's
+own installer. Add a program to the list whenever you install one to keep.
+
 Everything here is installed and working on this machine. All of it except Zen is a
 prebuilt aarch64 package from Arch Linux ARM's `extra` repo or the `[omarchy-aarch64]` repo,
 so nothing compiles.

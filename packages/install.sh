@@ -1,0 +1,43 @@
+#!/bin/bash
+# Reinstall the programs added on top of stock Omarchy. Safe to run again.
+
+set -uo pipefail
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
+
+failed=()
+read_list() { sed 's/#.*//' "$1" | xargs -rn1; }
+
+mapfile -t pacman_pkgs < <(read_list pacman.txt)
+mapfile -t aur_pkgs < <(read_list aur.txt)
+
+if ((${#pacman_pkgs[@]})); then
+  omarchy pkg add "${pacman_pkgs[@]}" || failed+=("pacman.txt")
+fi
+if ((${#aur_pkgs[@]})); then
+  omarchy pkg aur add "${aur_pkgs[@]}" || failed+=("aur.txt")
+fi
+
+# These two Omarchy installers also do setup beyond the package.
+if ! pacman -Q zen-browser-bin &>/dev/null; then
+  omarchy install browser zen || failed+=("zen")
+fi
+if ! pacman -Q tailscale &>/dev/null; then
+  omarchy install service tailscale || failed+=("tailscale")
+fi
+
+# claude, codex, gh, node and pnpm. Needs the mise dotfiles stowed first.
+if [[ -e ~/.config/mise/config.toml ]]; then
+  mise install || failed+=("mise")
+else
+  failed+=("mise (stow the mise dotfiles, then run this again)")
+fi
+
+if ! pacman -Q rex &>/dev/null; then
+  echo "Rex is not installed. Follow https://www.superlogical.com/rex/docs/linux/installation"
+fi
+
+if ((${#failed[@]})); then
+  printf 'Failed: %s\n' "${failed[@]}" >&2
+  exit 1
+fi
+echo "Done. Sign in to your apps yourself (for example: atuin login)."

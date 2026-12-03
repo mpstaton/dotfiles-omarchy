@@ -1,0 +1,8 @@
+# Programs added on top of stock Omarchy. One per line; # starts a comment.
+atuin
+direnv
+ghostty
+helix
+kitty
+stow
+superfile
