@@ -58,7 +58,7 @@ git config --file git/.config/git/user.local user.email "<email>"
 ```
 
 It skips anything already installed. Arch and Omarchy programs go in `pacman.txt`, AUR programs
-in `aur.txt`. The script also covers Zen, Tailscale, 1Password, the mise tools and the default browser and terminal, and points to Rex's
+in `aur.txt`. The script also covers Zen, Tailscale, 1Password, the Superhuman web app, the mise tools and the default browser and terminal, and points to Rex's
 own installer. Add a program to the list whenever you install one to keep.
 
 Everything here is installed and working on this machine. All of it except Zen is a

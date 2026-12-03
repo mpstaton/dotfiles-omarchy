@@ -36,6 +36,13 @@ else
   failed+=("mise (stow the mise dotfiles, then run this again)")
 fi
 
+# Web apps, opened in their own Chromium window.
+if [[ ! -e ~/.local/share/applications/Superhuman.desktop ]]; then
+  omarchy webapp install Superhuman https://mail.superhuman.com \
+    https://superhumanstatic.com/super-funnel/main/public/images/v4/favicons/superhuman-apple-touch-icon.png ||
+    failed+=("superhuman")
+fi
+
 # Default browser and terminal.
 if [[ $(omarchy default browser) != zen ]]; then
   omarchy default browser zen || failed+=("default browser")
