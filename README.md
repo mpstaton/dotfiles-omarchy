@@ -58,7 +58,7 @@ git config --file git/.config/git/user.local user.email "<email>"
 ```
 
 It skips anything already installed. Arch and Omarchy programs go in `pacman.txt`, AUR programs
-in `aur.txt`. The script also covers Zen, Tailscale, the mise tools and the default browser and terminal, and points to Rex's
+in `aur.txt`. The script also covers Zen, Tailscale, 1Password, the mise tools and the default browser and terminal, and points to Rex's
 own installer. Add a program to the list whenever you install one to keep.
 
 Everything here is installed and working on this machine. All of it except Zen is a
@@ -109,9 +109,7 @@ sudo pacman -S --needed atuin bash-preexec
 
 ### 1Password
 
-- The AUR `1password` package is x86_64-only. Omarchy's installer uses 1Password's official
-  arm64 tarball instead (installed to `/opt/1Password`), so it doesn't update through
-  pacman.
+- On Omarchy 4.5 it is a pacman package (`1password`), installed to `/opt/1Password`.
 - It also installs `1password-cli` (`op`) and adds the 1Password extension to Chromium.
   Restart Chromium to load the extension.
 - Zen isn't covered: install the 1Password extension from Firefox Add-ons.

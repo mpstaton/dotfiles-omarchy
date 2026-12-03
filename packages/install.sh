@@ -17,12 +17,16 @@ if ((${#aur_pkgs[@]})); then
   omarchy pkg aur add "${aur_pkgs[@]}" || failed+=("aur.txt")
 fi
 
-# These two Omarchy installers also do setup beyond the package.
+# These Omarchy installers also do setup beyond the package.
 if ! pacman -Q zen-browser-bin &>/dev/null; then
   omarchy install browser zen || failed+=("zen")
 fi
 if ! pacman -Q tailscale &>/dev/null; then
   omarchy install service tailscale || failed+=("tailscale")
+fi
+
+if ! pacman -Q 1password 1password-cli &>/dev/null; then
+  omarchy install service 1password || failed+=("1password")
 fi
 
 # claude, codex, doppler, gh, node and pnpm. Needs the mise dotfiles stowed first.
