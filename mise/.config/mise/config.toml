@@ -1,6 +1,7 @@
 [tools]
 claude = "latest"
 codex = "latest"
+doppler = "latest"
 gh = "latest"
 node = "latest"
 pnpm = "latest"

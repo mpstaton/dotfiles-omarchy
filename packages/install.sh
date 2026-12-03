@@ -25,11 +25,19 @@ if ! pacman -Q tailscale &>/dev/null; then
   omarchy install service tailscale || failed+=("tailscale")
 fi
 
-# claude, codex, gh, node and pnpm. Needs the mise dotfiles stowed first.
+# claude, codex, doppler, gh, node and pnpm. Needs the mise dotfiles stowed first.
 if [[ -e ~/.config/mise/config.toml ]]; then
   mise install || failed+=("mise")
 else
   failed+=("mise (stow the mise dotfiles, then run this again)")
+fi
+
+# Default browser and terminal.
+if [[ $(omarchy default browser) != zen ]]; then
+  omarchy default browser zen || failed+=("default browser")
+fi
+if [[ $(omarchy default terminal) != ghostty ]]; then
+  omarchy default terminal ghostty || failed+=("default terminal")
 fi
 
 if ! pacman -Q rex &>/dev/null; then
@@ -40,4 +48,4 @@ if ((${#failed[@]})); then
   printf 'Failed: %s\n' "${failed[@]}" >&2
   exit 1
 fi
-echo "Done. Sign in to your apps yourself (for example: atuin login)."
+echo "Done. Sign in to your apps yourself (for example: atuin login, doppler login)."

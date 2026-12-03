@@ -22,7 +22,7 @@ Apple Silicon, see [Up and Running with Omarchy on Apple Silicon](https://github
 
 The `zen` package shrinks Zen's UI to 80% (`layout.css.devPixelsPerPx` 1.6) on this
 2560×1600 panel at Hyprland scale 2. Its folder is named after this machine's Zen profile
-(`hv7ltgcs.Default (release)`); on another machine, rename it to match the `Default=` line in
+(`03p5rv55.Default (release)`); on another machine, rename it to match the `Default=` line in
 `~/.config/zen/installs.ini` before stowing. Zen reads `user.js` only at startup, and closing
 a window doesn't quit it: check that `zen-bin` has actually exited before reopening.
 
@@ -58,7 +58,7 @@ git config --file git/.config/git/user.local user.email "<email>"
 ```
 
 It skips anything already installed. Arch and Omarchy programs go in `pacman.txt`, AUR programs
-in `aur.txt`. The script also covers Zen, Tailscale and the mise tools, and points to Rex's
+in `aur.txt`. The script also covers Zen, Tailscale, the mise tools and the default browser and terminal, and points to Rex's
 own installer. Add a program to the list whenever you install one to keep.
 
 Everything here is installed and working on this machine. All of it except Zen is a
