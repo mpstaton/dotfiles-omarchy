@@ -1,0 +1,3 @@
+# Keep the package store on disk. Without this, installing under /tmp (which is RAM) puts a
+# second store there. Read by pnpm 11 and later; ./rc is the same setting for older versions.
+storeDir: ~/.local/share/pnpm/store

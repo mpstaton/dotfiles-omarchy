@@ -15,6 +15,7 @@ Apple Silicon, see [Up and Running with Omarchy on Apple Silicon](https://github
 | `git` | `~/.config/git` |
 | `gh` | `~/.config/gh/config.yml` |
 | `mise` | `~/.config/mise` |
+| `pnpm` | `~/.config/pnpm/config.yaml`, `~/.config/pnpm/rc` |
 | `atuin` | `~/.config/atuin/config.toml` |
 | `helix` | `~/.config/helix/config.toml` |
 | `superfile` | `~/.config/superfile/` |
@@ -26,13 +27,26 @@ The `zen` package shrinks Zen's UI to 80% (`layout.css.devPixelsPerPx` 1.6) on t
 `~/.config/zen/installs.ini` before stowing. Zen reads `user.js` only at startup, and closing
 a window doesn't quit it: check that `zen-bin` has actually exited before reopening.
 
+The `pnpm` package keeps pnpm's package store on disk, in `~/.local/share/pnpm/store`. By default
+pnpm makes a second store on whatever drive the project is on, and `/tmp` is RAM: installs there
+once left 1.4 GB in memory on this 8 GB machine. `config.yaml` covers pnpm 11 and later, `rc`
+covers 10 and older. The first is the same as running:
+
+```bash
+pnpm config set --global store-dir ~/.local/share/pnpm/store
+```
+
+A project installed under `/tmp` still keeps its own `node_modules` in RAM, so install elsewhere.
+Run `pnpm store path` to see which store a folder uses, and `pnpm store prune` to clear packages
+no project uses.
+
 ## Setup
 
 ```bash
 git clone https://github.com/mpstaton/dotfiles-omarchy.git ~/code/dotfiles
 cd ~/code/dotfiles
 stow -n -v */                                     # lists conflicts; move those aside first
-mkdir -p ~/.config/gh ~/.config/superfile/theme  # keep gh login and stock themes out of the repo
+mkdir -p ~/.config/gh ~/.config/pnpm ~/.config/superfile/theme  # keep logins and stock themes out of the repo
 stow */
 ln -s ~/.local/state/omarchy/current/theme/neovim.lua nvim/.config/nvim/lua/plugins/theme.lua
 ```

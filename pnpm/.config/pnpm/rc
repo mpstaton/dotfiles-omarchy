@@ -1,0 +1,2 @@
+# Same as storeDir in config.yaml, for pnpm 10 and older. pnpm 9 does not expand ~ here.
+store-dir=${HOME}/.local/share/pnpm/store
